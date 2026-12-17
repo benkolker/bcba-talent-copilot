@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #0f2942;
+  --brand-sky: #0284c7;
+  --brand-amber: #d97706;
+  --brand-surface: #f8fafc;
+}
+
+@layer base {
+  body {
+    background-color: #f8fafc;
+    color: #0f2942;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.18s ease-out forwards;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f2942 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-memo {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}
